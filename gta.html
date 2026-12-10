@@ -1,40 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <title>gta6</title>
-        <meta charset="utf-8">
-        <style>
-            *{
-                padding:0;
-                margin:0;
-            }
+<head>
+    <title>gta6</title>
+    <meta charset="utf-8">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
         body {
             background-color: black;
             min-height: 100vh;
             overflow: hidden;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
         }
-        body::before {
-            content: "";
+
+        #start-screen {
             position: fixed;
-            inset: 0;
-            background-image: url("./gti.png");
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-position: center;
-            z-index: -1;
-            animation: bright 5s ease-out forwards;
+            background: rgb(255, 201, 5);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            cursor: pointer;
+            z-index: 10;
+            height: fit-content;
+            width: fit-content;
+            padding:10px;
+            border-radius: 10px;
+            text-decoration: none;
         }
-            @keyframes bright{
-                0%{
-                    opacity: 0;
-                }
-                100%{
-                    opacity: 1;
-                }
+
+        @keyframes bright {
+            0% {
+                opacity: 1;
             }
-        </style>
-    </head>
-    <body>
-    </body>
+            80% {
+                opacity: 0;
+                scale: 1;
+            }
+            100% {
+                opacity: 0;
+                scale: 0;
+            }
+        }
+
+        video {
+            pointer-events: none;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            display: block;
+        }
+
+        video::-webkit-media-controls,
+        video::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+
+        video.fo {
+            animation: bright 2s linear forwards;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="start-screen">Play!</div>
+    <video src="./gti.mp4" playsinline id="vid"></video>
+
+    <script>
+
+        const video = document.getElementById('vid');
+        const startScreen = document.getElementById('start-screen');
+        let p = 0;
+
+        startScreen.addEventListener('click', () => {
+            if (p === 0) {
+                startScreen.style.display = 'none';
+                video.play();
+            } else if (p === 1) {
+                startScreen.innerHTML = `<h1><a href="https://fakeupdate.net/wnc/">Pay: 0$</a></h1>`;
+                p = 2;
+            }
+        });
+
+        video.addEventListener('ended', () => {
+            if (p === 0) {
+                video.classList.add('fo');
+                setTimeout(()=>{
+                    startScreen.innerHTML = `<h1>Start your GTA Journey now!</h1>`;
+                    startScreen.style.display = 'flex';
+                },2000)
+                p = 1;
+            }
+        });
+    </script>
+</body>
+
 </html>
